@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/*
+  Design tokens for HaulIt.
+  Palette is deliberately "logistics operations" rather than generic
+  consumer-app: deep petrol navy as the structural color, a hazard-amber
+  accent used sparingly for actions/live states, paper-grey background.
+  Space Grotesk for headings, IBM Plex Sans for UI text (legible at small
+  sizes -- this app gets used outdoors, on phones, by people driving trucks),
+  IBM Plex Mono for booking codes / tracking data.
+*/
+@theme {
+  --color-ink: #14181c;
+  --color-paper: #eef0ec;
+  --color-paper-raised: #f7f8f5;
+  --color-navy: #163a44;
+  --color-navy-dark: #0f282f;
+  --color-amber: #e2661c;
+  --color-amber-dark: #c24f10;
+  --color-moss: #4c7a55;
+  --color-danger: #b3402f;
+  --color-slate: #5b6670;
+  --color-line: #d8dcd6;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
+}
+
+.leaflet-container {
+  z-index: 0;
+  font-family: var(--font-sans);
+}
+
+.waybill-perforation {
+  background-image: radial-gradient(circle, var(--color-line) 1.5px, transparent 1.5px);
+  background-size: 10px 2px;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+::selection {
+  background-color: var(--color-amber);
+  color: white;
+}

@@ -1,0 +1,12 @@
+{
+  "name": "HaulIt",
+  "short_name": "HaulIt",
+  "description": "Book a verified mover, track your delivery live, pay with M-Pesa.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EEF0EC",
+  "theme_color": "#163A44",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
