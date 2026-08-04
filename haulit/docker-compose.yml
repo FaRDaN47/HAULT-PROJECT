@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: haulit
+      POSTGRES_PASSWORD: haulit_local_dev
+      POSTGRES_DB: haulit
+    ports:
+      - '5432:5432'
+    volumes:
+      - haulit_pg_data:/var/lib/postgresql/data
+
+volumes:
+  haulit_pg_data:

@@ -1,0 +1,4 @@
+﻿Ôùç injected env (19) from .env // tip: Ôùê encrypted .env [www.dotenvx.com]
+[2026-08-04T17:19:45.265Z] INFO Socket.IO initialized
+[2026-08-04T17:19:45.282Z] INFO Escrow auto-release job scheduled (hourly)
+[2026-08-04T17:19:45.283Z] INFO HaulIt API listening on port 4000 (development)
