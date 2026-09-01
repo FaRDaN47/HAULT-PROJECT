@@ -2,7 +2,7 @@
 
 A two-sided moving marketplace for Kenya ("Uber for moving"): customers book verified movers for furniture and heavy-item transport, pay via M-Pesa into escrow, and track the job live on a map until delivery is confirmed.
 
-This document covers what's in this build, how it maps to the project's planning documents, and how to run it. It is **not** a transcription of CAMPIO's existing Technical Implementation Plan, Sprint Plan, or PostgreSQL schema — those documents weren't available verbatim during this build, only their summary. Everything here is a fresh, working implementation designed to be *consistent* with that plan's architecture (booking state machine, escrow ledger, M-Pesa integration, cybersecurity controls). Reconcile field names against the original documents if they differ.
+This document covers what's in this build, how it maps to the project's planning documents, and how to run it. It is **not** a transcription of CAMPIO's existing Technical Implementation Plan, Sprint Plan, or PostgreSQL schema . Everything here is a fresh, working implementation designed to be *consistent* with that plan's architecture (booking state machine, escrow ledger, M-Pesa integration, cybersecurity controls). Reconcile field names against the original documents if they differ.
 
 ---
 
