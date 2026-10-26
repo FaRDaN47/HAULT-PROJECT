@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api';
+// Use same-origin API path by default to avoid CSP/connect-src blocks
+const baseURL = import.meta.env.VITE_API_BASE_URL || '/api';
 
 const client = axios.create({
   baseURL,

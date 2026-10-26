@@ -105,6 +105,11 @@ cd frontend
 cp .env.example .env
 npm install
 npm run dev                   # http://localhost:5173
+
+If you access the frontend at `http://127.0.0.1:5173` instead of `http://localhost:5173`, set `CORS_ORIGIN` in `backend/.env` to include both origins.
+
+If the frontend is served directly from the backend in production, the app uses same-origin API and socket URLs by default, so no `VITE_API_BASE_URL` or `VITE_SOCKET_URL` override is required.
+If you do need to run the frontend separately, uncomment and set those variables in `.env`.
 ```
 
 Demo login (after seeding): mover `254712000002` / `Password123!` (pre-verified, so it can accept jobs immediately).

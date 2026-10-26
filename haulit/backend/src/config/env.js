@@ -12,6 +12,10 @@ if (missing.length && process.env.NODE_ENV !== 'test') {
   process.exit(1);
 }
 
+const defaultCors = ['http://localhost:5173', 'http://127.0.0.1:5173'];
+
+const corsOrigin = process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : defaultCors;
+
 module.exports = {
   nodeEnv: process.env.NODE_ENV || 'development',
   port: Number(process.env.PORT || 4000),
@@ -20,7 +24,7 @@ module.exports = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   cookieName: process.env.COOKIE_NAME || 'haulit_session',
   cookieMaxAgeMs: 7 * 24 * 60 * 60 * 1000, // 7 days — keep in sync with jwtExpiresIn
-  corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+  corsOrigin,
 
   mpesa: {
     env: process.env.MPESA_ENV || 'sandbox',

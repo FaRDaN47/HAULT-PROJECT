@@ -20,7 +20,16 @@ const frontendDist = path.resolve(__dirname, '../../frontend/dist');
 // and `secure` cookie detection can misfire. Only trust the first hop.
 app.set('trust proxy', 1);
 
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        connectSrc: ["'self'", 'http://localhost:4000', 'http://127.0.0.1:4000'],
+      },
+    },
+  })
+);
 app.use(cors({ origin: env.corsOrigin, credentials: true })); // credentials:true + explicit origin (never '*') — required for the httpOnly cookie to work cross-port/cross-subdomain
 app.use(compression()); // shrinks JSON payloads — meaningful on the low-connectivity mobile networks this app targets
 app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'));
@@ -42,10 +51,9 @@ app.use('/api', routes);
 if (isProduction) {
   app.use(express.static(frontendDist));
 
-  app.get('*', (req, res, next) => {
-    if (req.path.startsWith('/api')) {
-      return next();
-    }
+  // Fallback handler: serve React's index.html for any non-API request.
+  app.use((req, res, next) => {
+    if (req.path.startsWith('/api')) return next();
     res.sendFile(path.join(frontendDist, 'index.html'));
   });
 }
